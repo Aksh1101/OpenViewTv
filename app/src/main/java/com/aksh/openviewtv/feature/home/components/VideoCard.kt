@@ -3,7 +3,6 @@ package com.aksh.openviewtv.feature.home.components
 import android.util.Log
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
@@ -26,11 +25,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
+import coil3.compose.AsyncImage
 import com.aksh.openviewtv.core.model.Video
 
 @Composable
@@ -56,7 +57,6 @@ fun VideoCard(
             .onFocusChanged {
                 isFocused = it.isFocused
             }
-
             .clickable {
                 Log.d("OpenViewTV", "Clicked: ${video.id}")
                 onClick(video)
@@ -81,8 +81,19 @@ fun VideoCard(
                 modifier = Modifier
                     .fillMaxWidth()
                     .aspectRatio(16f / 9f)
-                    .background(Color.DarkGray)
-            )
+            ) {
+
+                video.thumbnailUrl?.let { Log.d("Thumbnail", it) }
+
+                AsyncImage(
+                    model = video.thumbnailUrl,
+                    contentDescription = null,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .aspectRatio(16f / 9f),
+                    contentScale = ContentScale.Crop
+                )
+            }
         }
 
         Spacer(modifier = Modifier.height(12.dp))
@@ -101,3 +112,4 @@ fun VideoCard(
         )
     }
 }
+

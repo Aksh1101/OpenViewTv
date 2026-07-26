@@ -5,10 +5,12 @@ import com.aksh.openviewtv.core.model.VideoCategory
 
 object FakeVideoRepository {
 
+    private const val SAMPLE_VIDEO =
+        "https://storage.googleapis.com/exoplayer-test-media-0/BigBuckBunny_320x180.mp4"
+
     private val categories = listOf(
 
         VideoCategory(
-            id = "nature",
             title = "🌿 Nature",
             videos = listOf(
                 Video(
@@ -17,7 +19,7 @@ object FakeVideoRepository {
                     description = "Take a relaxing walk through peaceful forests surrounded by beautiful trees, birds, and natural sounds.",
                     source = "Nature Relax",
                     thumbnailUrl = null,
-                    videoUrl = null
+                    videoUrl = SAMPLE_VIDEO
                 ),
                 Video(
                     id = "2",
@@ -25,7 +27,7 @@ object FakeVideoRepository {
                     description = "Explore the world's largest rainforest and discover its incredible wildlife and biodiversity.",
                     source = "National Geographic",
                     thumbnailUrl = null,
-                    videoUrl = null
+                    videoUrl = SAMPLE_VIDEO
                 ),
                 Video(
                     id = "3",
@@ -33,7 +35,7 @@ object FakeVideoRepository {
                     description = "Experience an African safari and observe lions, elephants, giraffes, and more in their natural habitat.",
                     source = "BBC Earth",
                     thumbnailUrl = null,
-                    videoUrl = null
+                    videoUrl = SAMPLE_VIDEO
                 ),
                 Video(
                     id = "4",
@@ -41,13 +43,12 @@ object FakeVideoRepository {
                     description = "Dive beneath the ocean surface and explore colorful coral reefs and fascinating marine creatures.",
                     source = "Ocean Explorer",
                     thumbnailUrl = null,
-                    videoUrl = null
+                    videoUrl = SAMPLE_VIDEO
                 )
             )
         ),
 
         VideoCategory(
-            id = "space",
             title = "🚀 Space",
             videos = listOf(
                 Video(
@@ -86,7 +87,6 @@ object FakeVideoRepository {
         ),
 
         VideoCategory(
-            id = "travel",
             title = "✈ Travel",
             videos = listOf(
                 Video(
@@ -125,7 +125,6 @@ object FakeVideoRepository {
         ),
 
         VideoCategory(
-            id = "education",
             title = "📚 Education",
             videos = listOf(
                 Video(

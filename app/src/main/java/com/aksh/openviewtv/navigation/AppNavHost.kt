@@ -1,12 +1,15 @@
 package com.aksh.openviewtv.navigation
 
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import com.aksh.openviewtv.feature.details.DetailsRoute
 import com.aksh.openviewtv.feature.details.DetailsScreen
+import com.aksh.openviewtv.feature.home.HomeRoute
 import com.aksh.openviewtv.feature.home.HomeScreen
+import com.aksh.openviewtv.feature.player.PlayerRoute
 import com.aksh.openviewtv.feature.player.PlayerScreen
 import com.aksh.openviewtv.feature.splash.SplashScreen
 
@@ -33,7 +36,7 @@ fun AppNavHost(
         }
 
         composable(Destination.Home.route) {
-            HomeScreen(
+            HomeRoute(
                 onVideoClick = { videoId ->
                     navController.navigate(
                         Destination.Details.createRoute(videoId)
@@ -66,7 +69,7 @@ fun AppNavHost(
             val videoId =
                 backStackEntry.arguments?.getString("videoId").orEmpty()
 
-            PlayerScreen(
+            PlayerRoute(
                 videoId = videoId
             )
         }

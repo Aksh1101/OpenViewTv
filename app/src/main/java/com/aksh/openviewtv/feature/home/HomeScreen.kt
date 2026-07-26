@@ -2,50 +2,74 @@ package com.aksh.openviewtv.feature.home
 
 import android.util.Log
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.aksh.openviewtv.core.data.FakeVideoRepository
+import com.aksh.openviewtv.core.model.VideoCategory
 import com.aksh.openviewtv.feature.home.components.CategorySection
 import com.aksh.openviewtv.feature.home.components.HomeHeader
 
-
 @Composable
 fun HomeScreen(
-    onVideoClick: (String) -> Unit
+    categories: List<VideoCategory>,
+    isLoading: Boolean,
+    error: String?,
+    onVideoClick: (String) -> Unit,
+    modifier: Modifier = Modifier
 ) {
 
-    val categories = remember  {FakeVideoRepository.getCategories()}
-
-    LazyColumn(
-        modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(bottom = 32.dp),
-        verticalArrangement = Arrangement.spacedBy(24.dp),
-    ) {
-
-        item {
-            HomeHeader()
+    when {
+        isLoading -> {
+            Box(
+                modifier = modifier.fillMaxSize(),
+                contentAlignment = Alignment.Center
+            ) {
+                CircularProgressIndicator()
+            }
         }
 
-        items(
-            items = categories,
-            key = { it.id }
-        ) { category ->
+        error != null -> {
+            Box(
+                modifier = modifier.fillMaxSize(),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(text = error)
+            }
+        }
 
-            CategorySection(
-                category = category,
-                onVideoClick = {
-                    Log.d("OpenViewTV", "HomeScreen: ${it.id}")
-                    onVideoClick(it.id)
+        else -> {
+            LazyColumn(
+                modifier = modifier.fillMaxSize(),
+                contentPadding = PaddingValues(bottom = 32.dp),
+                verticalArrangement = Arrangement.spacedBy(24.dp)
+            ) {
+
+                item {
+                    HomeHeader()
                 }
-            )
+
+                items(
+                    items = categories,
+                    key = { it.title }
+                ) { category ->
+
+                    CategorySection(
+                        category = category,
+                        onVideoClick = { video ->
+                            Log.d("OpenViewTV", "Clicked Video: ${video.id}")
+                            onVideoClick(video.id)
+                        }
+                    )
+                }
+            }
         }
     }
 }
