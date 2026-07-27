@@ -1,22 +1,23 @@
 package com.aksh.openviewtv.feature.details
 
-
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
-import com.aksh.openviewtv.core.data.FakeVideoRepository
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.aksh.openviewtv.feature.home.HomeViewModel
 
 @Composable
 fun DetailsRoute(
-    videoId: String,
+    homeViewModel: HomeViewModel,
     onWatchNow: () -> Unit
 ) {
-    val video = remember(videoId) {
-        FakeVideoRepository.getVideo(videoId)
-    }
+
+    val selectedVideo =
+        homeViewModel.selectedVideo.collectAsStateWithLifecycle()
+
+    val video = selectedVideo.value
 
     if (video == null) {
-        Text("Video not found")
+        Text("Video not selected")
         return
     }
 

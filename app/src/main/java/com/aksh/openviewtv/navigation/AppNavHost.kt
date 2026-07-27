@@ -1,7 +1,9 @@
 package com.aksh.openviewtv.navigation
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -9,6 +11,7 @@ import com.aksh.openviewtv.feature.details.DetailsRoute
 import com.aksh.openviewtv.feature.details.DetailsScreen
 import com.aksh.openviewtv.feature.home.HomeRoute
 import com.aksh.openviewtv.feature.home.HomeScreen
+import com.aksh.openviewtv.feature.home.HomeViewModel
 import com.aksh.openviewtv.feature.player.PlayerRoute
 import com.aksh.openviewtv.feature.player.PlayerScreen
 import com.aksh.openviewtv.feature.splash.SplashScreen
@@ -37,41 +40,42 @@ fun AppNavHost(
 
         composable(Destination.Home.route) {
             HomeRoute(
-                onVideoClick = { videoId ->
-                    navController.navigate(
-                        Destination.Details.createRoute(videoId)
-                    )
+                onVideoClick = {
+                    navController.navigate(Destination.Details.route)
                 }
             )
         }
 
-        composable(
-            route = Destination.Details.route
-        ) { backStackEntry ->
+        composable(Destination.Details.route) {
 
-            val videoId =
-                backStackEntry.arguments?.getString("videoId").orEmpty()
+            val parentEntry = remember(it) {
+                navController.getBackStackEntry(Destination.Home.route)
+            }
+
+            val homeViewModel: HomeViewModel = hiltViewModel(parentEntry)
 
             DetailsRoute(
-                videoId = videoId,
+                homeViewModel = homeViewModel,
                 onWatchNow = {
-                    navController.navigate(
-                        Destination.Player.createRoute(videoId)
-                    )
+                    navController.navigate(Destination.Player.route)
                 }
             )
         }
 
-        composable(
-            route = Destination.Player.route
-        ) { backStackEntry ->
+        composable(Destination.Player.route) {
 
-            val videoId =
-                backStackEntry.arguments?.getString("videoId").orEmpty()
+            val parentEntry = remember(it) {
+                navController.getBackStackEntry(Destination.Home.route)
+            }
+
+            val homeViewModel: HomeViewModel = hiltViewModel(parentEntry)
 
             PlayerRoute(
-                videoId = videoId
+                homeViewModel = homeViewModel
             )
         }
+
+
+
     }
 }

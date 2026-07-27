@@ -13,22 +13,10 @@ sealed interface Destination {
     }
 
     data object Details : Destination {
-
-        const val ARG_VIDEO_ID = "videoId"
-
-        override val route = "details/{$ARG_VIDEO_ID}"
-
-        fun createRoute(videoId: String): String =
-            "details/$videoId"
+        override val route = "details"
     }
 
     data object Player : Destination {
-
-        const val ARG_VIDEO_ID = "videoId"
-
-        override val route = "player/{$ARG_VIDEO_ID}"
-
-        fun createRoute(videoId: String): String =
-            "player/$videoId"
+        override val route = "player"
     }
 }

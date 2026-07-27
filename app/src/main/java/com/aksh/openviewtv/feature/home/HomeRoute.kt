@@ -9,16 +9,18 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 @Composable
 fun HomeRoute(
-    onVideoClick: (String) -> Unit,
+    onVideoClick: () -> Unit,
     viewModel: HomeViewModel = hiltViewModel()
 ) {
-
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
     HomeScreen(
         categories = uiState.categories,
         isLoading = uiState.isLoading,
         error = uiState.error,
-        onVideoClick = onVideoClick
+        onVideoClick = { video ->
+            viewModel.selectVideo(video)
+            onVideoClick()
+        }
     )
 }

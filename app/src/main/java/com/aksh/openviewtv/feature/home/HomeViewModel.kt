@@ -3,6 +3,7 @@ package com.aksh.openviewtv.feature.home
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.aksh.openviewtv.core.data.HomeCategories
+import com.aksh.openviewtv.core.model.Video
 import com.aksh.openviewtv.core.model.VideoCategory
 import com.aksh.openviewtv.core.repository.VideoRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -76,5 +77,12 @@ class HomeViewModel @Inject constructor(
 
         }
 
+    }
+
+    private val _selectedVideo = MutableStateFlow<Video?>(null)
+    val selectedVideo: StateFlow<Video?> = _selectedVideo
+
+    fun selectVideo(video: Video) {
+        _selectedVideo.value = video
     }
 }

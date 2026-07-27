@@ -13,6 +13,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.aksh.openviewtv.core.model.Video
 import com.aksh.openviewtv.core.model.VideoCategory
 import com.aksh.openviewtv.feature.home.components.CategorySection
 import com.aksh.openviewtv.feature.home.components.HomeHeader
@@ -22,7 +23,7 @@ fun HomeScreen(
     categories: List<VideoCategory>,
     isLoading: Boolean,
     error: String?,
-    onVideoClick: (String) -> Unit,
+    onVideoClick: (Video) -> Unit,
     modifier: Modifier = Modifier
 ) {
 
@@ -65,7 +66,7 @@ fun HomeScreen(
                         category = category,
                         onVideoClick = { video ->
                             Log.d("OpenViewTV", "Clicked Video: ${video.id}")
-                            onVideoClick(video.id)
+                            onVideoClick(video)
                         }
                     )
                 }
