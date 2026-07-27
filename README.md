@@ -109,7 +109,7 @@ app/
 
 <p align="center">
   <img src="screenshots/home.png" width="45%">
-  <img src="screenshots/details.png" width="45%">
+  <img src="screenshots/detail.png" width="45%">
 </p>
 
 <p align="center">
